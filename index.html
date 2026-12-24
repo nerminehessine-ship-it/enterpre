@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Découvre la Tunisie</title>
+<style>
+  :root{--bg:#f2f2f0;--card:#fff;--ink:#2b2d30;--mute:#666b70;--brand:#68c9c1;--brand-ink:#183b38;--accent:#28e6ff;--brand2:#4a4f55;--line:#d6d8da;--ring:rgba(104,201,193,.35)}
+  @media (prefers-color-scheme:dark){:root{--bg:#16181a;--card:#212427;--ink:#ececec;--mute:#9aa0a6;--brand:#28e6ff;--brand-ink:#1c1e20;--accent:#28e2ff;--brand2:#8a9096;--line:#33373b;--ring:rgba(255,201,40,.35)}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5}
+  a{color:var(--brand2)}
+  :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+  /* menu */
+  .top{border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:5;animation:drop .4s ease both}
+  .top .wrap{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+  .logo{display:block;text-decoration:none;font-weight:700;color:var(--brand-ink);background:var(--brand);border:1.5px solid var(--ink);border-radius:4px;padding:5px 12px}
+  .links{margin-left:auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .links a.m{color:var(--ink);text-decoration:none;font-size:14px;padding:2px 0;border-bottom:2px solid transparent;transition:border-color .2s}
+  .links a.m:hover,.links a.m.on{border-color:var(--brand)}
+  /* barre de recherche */
+  .sbox{display:flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+  .sbox:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px var(--ring)}
+  .sbox .si{width:16px;height:16px;margin-left:11px;color:var(--mute);flex:none}
+  .sbox input{border:0;background:none;color:var(--ink);font:inherit;font-size:14px;width:170px;padding:8px 10px;outline:0}
+  .sbox input::placeholder{color:var(--mute)}
+  .sbox button{border:0;background:var(--brand);color:var(--brand-ink);font:inherit;font-size:13.5px;font-weight:600;padding:0 16px;align-self:stretch;cursor:pointer;transition:filter .2s}
+  .sbox button:hover{filter:brightness(.94)}
+  .sbox button:active{filter:brightness(.88)}
+  /* mise en page */
+  main{animation:fadeUp .45s ease both}
+  section{padding:34px 0}
+  h1{font-size:34px;line-height:1.15;margin:0 0 12px}
+  h2{font-size:24px;margin:0 0 8px}
+  .lead{color:var(--mute);max-width:46ch}
+  .center{text-align:center}.center .lead{margin:0 auto}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center}
+  .three>div{padding:6px 12px}
+  .three .d{width:54px;height:54px;border-radius:50%;border:1.5px solid var(--ink);background:var(--brand);display:grid;place-items:center;font-size:24px;margin:0 auto 8px}
+  .band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin-top:22px}
+  .box{border:1.5px solid var(--ink);border-radius:6px;background:var(--card);overflow:hidden}
+  .card{cursor:pointer;border-color:var(--line);transition:transform .2s,box-shadow .2s,border-color .2s;animation:fadeUp .5s ease both}
+  .card:hover{transform:translateY(-4px);border-color:var(--brand);box-shadow:0 10px 22px rgba(0,0,0,.12)}
+  .card .b{padding:10px 14px 14px}
+  .card h3{margin:0;font-size:16px}
+  .meta{font-size:12.5px;color:var(--mute)}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  /* photos */
+  .ph{position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:10px;border-radius:4px;min-height:150px}
+  .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .card:hover .ph img{transform:scale(1.08)}
+  .ph .ico{position:relative;z-index:1;font-size:24px;background:rgba(0,0,0,.35);border-radius:10px;padding:2px 8px;color:#fff}
+  .ph.h{min-height:260px}.ph.s{min-height:140px}.card .ph{border-radius:0;min-height:150px}
+  /* filtres */
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;justify-content:center}
+  select,input[type=text],input[type=email],input[type=password],textarea{padding:9px 11px;border:1.5px solid var(--ink);border-radius:4px;background:var(--card);color:var(--ink);font:inherit;font-size:14px}
+  select:focus,input[type=text]:focus,input[type=email]:focus,input[type=password]:focus,textarea:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 3px var(--ring)}
+  .form input,.form select,.form textarea{width:100%}
+  label.l{display:block;font-size:13px;margin:12px 0 4px}
+  /* boutons */
+  .btn{display:inline-block;padding:9px 20px;border:1.5px solid var(--ink);border-radius:4px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;text-decoration:none;transition:transform .15s,background .2s,color .2s}
+  .btn:hover{background:var(--ink);color:var(--bg)}
+  .btn:active{transform:scale(.97)}
+  .btn.p{background:var(--brand);border-color:var(--brand);color:var(--brand-ink);font-weight:600}
+  .btn.p:hover{filter:brightness(.94);background:var(--brand);color:var(--brand-ink)}
+  .btn.w{width:100%}
+  .tag{display:inline-block;font-size:12px;padding:2px 10px;border-radius:99px;background:var(--line);margin:4px 6px 0 0}
+  ul.inc{list-style:disc;padding-left:20px;margin:8px 0}
+  ul.inc li{padding:5px 0;border-bottom:1px solid var(--line);list-style-position:outside}
+  .fav{background:none;border:0;font-size:20px;cursor:pointer;color:var(--accent)}
+  .fav.pop{animation:pop .35s}
+  .err{color:var(--accent);font-size:13px;min-height:18px;margin-top:8px}
+  .ok{color:var(--brand2);font-size:14px;margin-top:10px}
+  .note{font-size:12px;color:var(--mute)}
+  .auth{max-width:340px;margin:20px auto;text-align:center}
+  .auth .ph{min-height:120px;margin-bottom:14px}
+  .auth .box{padding:20px}
+  .auth .form{text-align:left}
+  .ct{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+  .ci{display:flex;gap:12px;align-items:flex-start;margin:16px 0}
+  .ci .e{font-size:22px}
+  .acts{display:flex;flex-wrap:wrap;gap:8px}
+  .acts input{display:none}
+  .acts span{display:inline-block;padding:5px 11px;border:1.5px solid var(--line);border-radius:99px;font-size:13px;cursor:pointer;transition:all .2s}
+  .acts input:checked+span{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);font-weight:600}
+  .share-guide{text-align:center;margin-bottom:18px}
+  .share-guide .lead{margin:8px auto 20px}
+  .share-steps{display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:left}
+  .share-step{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--ink);border-radius:6px;padding:16px}
+  .share-step .step-num{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#4d79ff;color:#fff;font-weight:700;flex:none}
+  .share-step h3{margin:0 0 5px;font-size:18px}
+  .share-step p{margin:0;color:var(--mute)}
+  footer{border-top:1px solid var(--line);margin-top:30px;padding:18px 0;font-size:12.5px;color:var(--mute);text-align:center}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @keyframes drop{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+  @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.5)}100%{transform:scale(1)}}
+  @media (max-width:720px){.two,.ct{grid-template-columns:1fr}.three{grid-template-columns:1fr}.share-steps{grid-template-columns:1fr}.links{margin-left:0;width:100%}.sbox{width:100%}.sbox input{flex:1;width:auto;min-width:0}h1{font-size:28px}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap" id="menu"></div></header>
+<main class="wrap" id="page"></main>
+<footer><div class="wrap">Découvre la Tunisie · Projet de fin de semestre · Prototype</div></footer>
+<script>
+const REGIONS=["Bizerte","Jendouba","Béja","Le Kef","Zaghouan","Nabeul","Sfax","Gabès","Médenine","Kasserine","Tataouine","Kébili","Tozeur"];
+const CATS={"Plage":["🏖️","#c9971a"],"Montagne":["⛰️","#5c6369"],"Forêt":["🌲","#4a5258"],"Camping":["⛺","#6b7279"],"Désert":["🏜️","#d4a62a"],"Oasis":["🌴","#7d858c"],"Lac":["🦆","#3f464c"],"Culture":["🏛️","#8a7a3a"]};
+const CATN=Object.keys(CATS);
+const ACTS=["Randonnée","Baignade","Camping","Plongée","Escalade","Photographie","Observation d'oiseaux","Balade à dos de dromadaire","Visite culturelle","Pique-nique"];
+const IMGF={"Plage":"plage","Montagne":"Jebel Chaambi","Forêt":"5","Camping":"camping","Désert":"Douz","Oasis":"oasis","Lac":"parc","Culture":"ksar"};
+const P=(id,titre,region,cat,desc,acts,photo)=>({id,titre,region,cat,desc,acts,photo,auteur:"Habitant de "+region,statut:"validé"});
+const places=[
+ P(1,"Cap Serrat","Bizerte","Plage","Côte sauvage et peu aménagée, idéale pour une journée au calme loin des plages bondées.",["Baignade","Photographie","Pique-nique"]),
+ P(2,"Forêt d'Aïn Draham","Jendouba","Forêt","Forêt de chênes-lièges en altitude, sentiers de randonnée et fraîcheur en été.",["Randonnée","Photographie","Pique-nique"],"../images/5.jpg"),
+ P(3,"Jebel Zaghouan","Zaghouan","Montagne","Randonnée avec vue sur la région, accessible aux marcheurs réguliers.",["Randonnée","Escalade","Photographie"],"../images/7.jpg"),
+ P(4,"Oasis maritime de Gabès","Gabès","Oasis","Palmeraie en bord de mer, une particularité rare à découvrir à pied ou en calèche.",["Photographie","Visite culturelle"],"../images/oasis.jpg"),
+ P(5,"Gorges de Midès","Tozeur","Montagne","Canyon spectaculaire près de la frontière algérienne, à visiter tôt le matin.",["Randonnée","Photographie"],"../images/Gorges.jpg"),
+ P(6,"Ksar Ouled Soltane","Tataouine","Culture","Ksar traditionnel avec ghorfas superposées, témoin de l'architecture berbère du sud.",["Visite culturelle","Photographie"],"../images/ksar.jpg"),
+ P(7,"Camping des Aiguilles, Tabarka","Jendouba","Camping","Espace nature près de la mer, apprécié pour les nuits en tente. Pensez à tout emporter.",["Camping","Baignade","Plongée"],"../images/camping.jpg"),
+ P(8,"Parc national d'Ichkeul","Bizerte","Lac","Lac et zones humides où l'on observe de nombreux oiseaux d'eau selon la saison.",["Observation d'oiseaux","Randonnée","Photographie"],"../images/parc.jpg"),
+ P(9,"Ksar Ghilane","Kébili","Désert","Oasis aux portes du Grand Erg, point de départ de balades dans les dunes.",["Balade à dos de dromadaire","Camping","Baignade","Photographie"],"../images/Ksar Ghilane.jpg"),
+ P(10,"Douz, porte du Sahara","Kébili","Désert","Étendue de dunes accessible, avec balades à dos de dromadaire et nuits sous tente.",["Balade à dos de dromadaire","Camping","Photographie"],"../images/Douz.jpg"),
+ P(11,"Plage de Kélibia","Nabeul","Plage","Sable fin et eau claire sous un fort qui domine la baie.",["Baignade","Plongée","Pique-nique"],"../images/Plage de Kélibia.jpg"),
+ P(12,"Grottes d'El Haouaria","Nabeul","Culture","Anciennes carrières au bout du Cap Bon, avec des sentiers côtiers et des oiseaux migrateurs en saison.",["Visite culturelle","Observation d'oiseaux","Randonnée"],"../images/Grottes d'El Haouaria.jpg"),
+ P(13,"Îles Kerkennah","Sfax","Plage","Archipel calme aux eaux peu profondes, entre pêche traditionnelle et plages tranquilles.",["Baignade","Photographie","Pique-nique"],"../images/Îles Kerkennah.jpg"),
+ P(14,"Matmata, maisons troglodytes","Gabès","Culture","Habitations creusées dans le sol autour de cours circulaires, un habitat unique du sud tunisien.",["Visite culturelle","Photographie"],"../images/Matmata.jpg"),
+ P(15,"Plage de Sidi Mahrez, Djerba","Médenine","Plage","Longue plage de sable de l'île de Djerba, bien adaptée aux familles.",["Baignade","Pique-nique","Photographie"]),
+ P(16,"Jebel Chaambi","Kasserine","Montagne","Massif qui abrite le plus haut sommet du pays, couvert de forêts de pins d'Alep. Renseignez-vous sur l'accès avant de partir.",["Randonnée","Photographie"],"../images/Jebel Chaambi.jpg"),
+ P(17,"Site de Dougga","Béja","Culture","Vaste cité romaine bien conservée, dans un paysage de collines et d'oliviers.",["Visite culturelle","Photographie"],"../images/Site de Dougga.jpg"),
+ P(18,"Table de Jugurtha","Le Kef","Montagne","Plateau rocheux isolé à Kalaat Senan, avec une montée courte et une vue large.",["Randonnée","Photographie"],"../images/Table de Jugurtha.jpg"),
+ P(19,"Oasis de Chebika","Tozeur","Oasis","Oasis de montagne avec cascade et sentiers dans les roches, à l'écart des grands axes.",["Randonnée","Photographie"],"../images/Oasis de Chebika.jpg"),
+];
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let favs=ls.get("tns_favs",[]),mine=ls.get("tns_mine",[]),user=ls.get("tns_session",null);
+let F={r:"",c:"",a:"",q:""},authMode="login",authErr="";
+const all=()=>places.concat(mine);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+
+/* ---------- photos : photo du contributeur > ../images/lieux/<id>.jpg > photo de catégorie > couleur ---------- */
+function imgFail(el){const f=(el.dataset.f||"").split("|").filter(Boolean);if(f.length){el.dataset.f=f.slice(1).join("|");el.src=f[0]}else el.remove()}
+function ph(src,fb,color,ico,alt,cls){return `<div class="ph ${cls||""}" style="background:${color}"><img src="${esc(src)}" data-f="${esc(fb.join("|"))}" alt="${esc(alt)}" loading="lazy" onerror="imgFail(this)">${ico?`<span class="ico">${ico}</span>`:""}</div>`}
+const phPlace=(p,cls)=>ph(p.photo||"",[`../images/${IMGF[p.cat]}.jpg`],CATS[p.cat][1],CATS[p.cat][0],p.titre,cls);
+const phHero=(file,fb,ico,color,cls)=>ph(`../images/${file}.jpg`,fb,color,ico,"",cls);
+function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,800/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.7))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
+
+/* ---------- menu ---------- */
+function menu(cur){
+ const m=(h,l)=>`<a class="m ${cur===h?"on":""}" href="#/${h}">${l}</a>`;
+ $("menu").innerHTML=`<a class="logo" href="#/">Découvre la Tunisie</a>
+ <div class="links">${m("","Accueil")}${m("apropos","À propos")}${m("lieux","Lieux")}${m("contact","Contact")}
+ <form class="sbox" role="search" onsubmit="doSearch();return false">
+  <svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  <input id="gq" type="search" placeholder="Rechercher un lieu" aria-label="Rechercher un lieu" value="${esc(F.q)}">
+  <button type="submit">Rechercher</button>
+ </form>
+ ${user&&!user.visiteur?`<a class="m ${cur==="profil"?"on":""}" href="#/profil">👤 ${esc(user.n)}</a>`:`<a class="m ${cur==="connexion"?"on":""}" href="#/connexion">Connexion</a>`}</div>`;
+}
+function doSearch(){F.q=$("gq").value.trim();F.r=F.c=F.a="";if(location.hash==="#/lieux")route();else location.hash="#/lieux"}
+
+/* ---------- pages ---------- */
+function pgAccueil(){
+ return `<section class="two"><div><h1>Découvre la Tunisie, région par région</h1><p class="lead">Plages, montagnes, forêts, camping et sites culturels partagés par ceux qui y vivent. Trouve des endroits parfois méconnus et propose les tiens.</p><a class="btn p" href="#/lieux">Découvrir</a></div>
+ ${phHero("8",["../images/8.jpg"],"","#3d4349","h")}</section>
+ <div class="band"><section class="three"><div><div class="d">📍</div><b>Lieux authentiques</b><p class="meta">Des endroits choisis par les habitants de chaque région.</p></div><div><div class="d">🤝</div><b>Participation des citoyens</b><p class="meta">Chacun peut proposer un lieu et promouvoir le tourisme local.</p></div><div><div class="d">🥾</div><b>Nature et activités</b><p class="meta">Randonnée, baignade, camping, culture : on filtre selon l'envie.</p></div></section></div>
+ <section><h2>À la une</h2><div class="grid">${places.slice(0,3).map(card).join("")}</div></section>`;
+}
+function pgApropos(){
+ return `<section><h2>Notre histoire</h2><p class="lead">Beaucoup de beaux endroits de Tunisie ne figurent dans aucun guide. Ce projet est né pour que les habitants les fassent connaître, et que les visiteurs sortent des circuits habituels.</p></section>
+ <div class="band"><section class="three"><div><div class="d">🎯</div><b>Notre mission</b><p class="meta">Faire découvrir les richesses naturelles, culturelles et touristiques de chaque région.</p></div><div><div class="d">🌱</div><b>Nos valeurs</b><p class="meta">Authenticité, partage et respect de l'environnement.</p></div><div><div class="d">👩‍💻</div><b>Notre équipe</b><p class="meta">Projet réalisé par Nermine Hassine, Licence LGLSI, Faculté des Sciences de Gabès.</p></div></section></div>`;
+}
+function card(p,i){
+ return `<div class="box card" style="animation-delay:${Math.min(i||0,8)*60}ms" onclick="location.hash='#/lieu/${p.id}'">${phPlace(p)}<div class="b"><div class="row"><h3>${esc(p.titre)}</h3><button class="fav" onclick="event.stopPropagation();tog(${p.id})">${favs.includes(p.id)?"♥":"♡"}</button></div><div class="meta">${esc(p.region)} · ${p.cat}${p.statut!=="validé"?" · en attente":""}</div><div class="meta" style="margin-top:4px">${p.acts.map(esc).join(" · ")}</div></div></div>`;
+}
+function pgLieux(){
+ const q=F.q.toLowerCase();
+ const list=all().filter(p=>p.statut==="validé"&&(!F.r||p.region===F.r)&&(!F.c||p.cat===F.c)&&(!F.a||p.acts.includes(F.a))&&(p.titre+" "+p.desc).toLowerCase().includes(q));
+ const sel=(id,key,arr,ph)=>`<select onchange="F.${key}=this.value;route()"><option value="">${ph}</option>${arr.map(x=>`<option ${F[key]===x?"selected":""}>${esc(x)}</option>`).join("")}</select>`;
+ return `<section class="center"><h2>Nos lieux</h2><p class="lead">Filtre par région, type de lieu ou activité.</p>
+ <div class="filters">${sel("r","r",REGIONS,"Toutes les régions")}${sel("c","c",CATN,"Tous les types")}${sel("a","a",ACTS,"Toutes les activités")}<a class="btn p" href="#/partager">＋ Partager un lieu</a></div></section>
+ <div class="grid" style="margin-top:0">${list.map(card).join("")}</div>${list.length?"":'<p class="center meta">Aucun lieu trouvé avec ces filtres.</p>'}`;
+}
+function pgDetail(id){
+ const p=all().find(x=>x.id===id);if(!p)return `<section><p>Lieu introuvable. <a href="#/lieux">Retour aux lieux</a></p></section>`;
+ return `<section><a href="#/lieux">← Retour aux lieux</a></section><section style="padding-top:0" class="two">${phPlace(p,"h")}<div><h2>${esc(p.titre)}</h2><span class="tag">${esc(p.region)}</span><span class="tag">${p.cat}</span><span class="tag">${p.statut}</span><p>${esc(p.desc)}</p><button class="btn p" onclick="tog(${p.id})">${favs.includes(p.id)?"♥ Dans mes favoris":"♡ Ajouter aux favoris"}</button><p class="meta" style="margin-top:14px">Partagé par : ${esc(p.auteur)}</p></div></section>
+ <section style="padding-top:0"><h2>Activités possibles</h2><ul class="inc">${p.acts.map(a=>`<li>${esc(a)}</li>`).join("")}</ul><p class="note">Vérifie l'accès et les conditions avant de partir.</p></section>`;
+}
+function pgContact(){
+ return `<section class="ct"><div><h2>Nous contacter</h2><p class="lead">Une question, un lieu à signaler ? N'hésitez pas à nous écrire.</p>
+ <div class="ci"><span class="e">📍</span><div><b>Adresse</b><br><span class="meta">Faculté des Sciences de Gabès, Tunisie</span></div></div>
+ <div class="ci"><span class="e">📞</span><div><b>Téléphone</b><br><span class="meta">+216 XX XXX XXX</span></div></div>
+ <div class="ci"><span class="e">✉️</span><div><b>Email</b><br><span class="meta">contact@votresite.tn</span></div></div></div>
+ <div class="box form" style="padding:18px"><label class="l" style="margin-top:0">Nom</label><input type="text" id="c-n"><label class="l">Email</label><input type="email" id="c-e"><label class="l">Message</label><textarea id="c-m" rows="5"></textarea><div class="err" id="c-err"></div><button class="btn p w" onclick="sendMsg()">Envoyer</button><div class="ok" id="c-ok"></div></div></section>`;
+}
+function sendMsg(){
+ const n=$("c-n").value.trim(),e=$("c-e").value.trim(),m=$("c-m").value.trim();
+ if(!n||!e.includes("@")||!m){$("c-err").textContent="Renseigne ton nom, un e-mail valide et un message.";$("c-ok").textContent="";return}
+ const L=ls.get("tns_msgs",[]);L.push({n,e,m,d:new Date().toISOString()});ls.set("tns_msgs",L);
+ $("c-err").textContent="";$("c-ok").textContent="Message enregistré (prototype : il n'est pas envoyé par e-mail).";$("c-n").value=$("c-e").value=$("c-m").value="";
+}
+function pgConnexion(){
+ const reg=authMode==="register";
+ return `<section class="auth"><div class="box" style="border:0;background:none;padding:0">${phHero("logo",["../images/logo.jpg"],"","#3d4349","")}<h2>${reg?"Inscription":"Connexion"}</h2></div>
+ <div class="box form" style="padding:18px">${reg?`<label class="l" style="margin-top:0">Nom</label><input type="text" id="a-n" autocomplete="name">`:""}
+ <label class="l" ${reg?"":'style="margin-top:0"'}>Email</label><input type="email" id="a-e" autocomplete="email">
+ <label class="l">Mot de passe</label><input type="password" id="a-p" autocomplete="${reg?"new-password":"current-password"}" onkeydown="if(event.key==='Enter')${reg?"doRegister()":"doLogin()"}">
+ <div class="err">${esc(authErr)}</div>
+ <button class="btn p w" onclick="${reg?"doRegister()":"doLogin()"}">${reg?"Créer mon compte":"Se connecter"}</button>
+ ${reg?"":`<p class="meta center" style="margin:12px 0 0">Mot de passe oublié ? <span class="note">(non disponible dans le prototype)</span></p>`}
+ <p class="meta center" style="margin:8px 0 0">${reg?"Déjà un compte ?":"Pas encore de compte ?"} <a href="#/connexion" onclick="authMode='${reg?"login":"register"}';authErr='';route();return false">${reg?"Connectez-vous":"Inscrivez-vous"}</a></p></div>
+ <p class="note" style="margin-top:12px">Prototype : les comptes restent sur cet appareil et les mots de passe ne sont pas protégés. N'utilise pas un vrai mot de passe. La vraie application utilisera le backend (JWT).</p></section>`;
+}
+function doRegister(){
+ const n=$("a-n").value.trim(),e=$("a-e").value.trim().toLowerCase(),p=$("a-p").value,U=ls.get("tns_users",[]);
+ if(!n||!e.includes("@")||p.length<6){authErr="Nom, e-mail valide et mot de passe de 6 caractères minimum.";return route()}
+ if(U.some(u=>u.e===e)){authErr="Cet e-mail est déjà utilisé.";return route()}
+ U.push({n,e,p});ls.set("tns_users",U);user={n,e};ls.set("tns_session",user);authErr="";location.hash="#/lieux";
+}
+function doLogin(){
+ const e=$("a-e").value.trim().toLowerCase(),p=$("a-p").value,u=ls.get("tns_users",[]).find(x=>x.e===e&&x.p===p);
+ if(!u){authErr="E-mail ou mot de passe incorrect.";return route()}
+ user={n:u.n,e:u.e};ls.set("tns_session",user);authErr="";location.hash="#/lieux";
+}
+function logout(){user=null;ls.set("tns_session",null);location.hash="#/"}
+function pgPartager(){
+ return `
+ <section style="max-width:750px;margin:auto">
+
+   <div class="center">
+     <h1>📍 Partager un lieu</h1>
+     <p class="lead">
+       Vous connaissez un endroit magnifique en Tunisie ?
+       Partagez-le avec notre communauté !
+     </p>
+   </div>
+
+   <div class="box form" style="padding:25px;margin-top:25px">
+
+     <label class="l">Nom du lieu *</label>
+     <input type="text" id="f-t" placeholder="Ex : Oasis de Chebika">
+
+     <label class="l">Gouvernorat *</label>
+     <select id="f-r">${REGIONS.map(r=>`<option>${r}</option>`).join("")}</select>
+
+     <label class="l">Type de lieu *</label>
+     <select id="f-c">${CATN.map(c=>`<option>${c}</option>`).join("")}</select>
+
+     <label class="l">Localisation *</label>
+     <input type="text" id="f-l" placeholder="Adresse ou coordonnées GPS">
+
+     <label class="l">Description *</label>
+     <textarea id="f-d" rows="4" placeholder="Décrivez ce lieu, ses paysages et ses particularités..."></textarea>
+
+     <label class="l">Activités possibles *</label>
+     <div class="acts">${ACTS.map(x=>`<label><input type="checkbox" value="${esc(x)}"><span>${esc(x)}</span></label>`).join("")}</div>
+
+     <label class="l">Photo du lieu</label>
+     <input type="file" id="f-p" accept="image/*" onchange="previewPhoto(this)">
+
+     <div id="photo-preview" style="margin-top:12px"></div>
+
+     <div class="err" id="f-err"></div>
+
+     <button class="btn p w" onclick="addPlace()">📍 Envoyer ma proposition</button>
+
+     <p class="note" style="margin-top:12px">
+       Votre proposition sera vérifiée par un modérateur
+       avant sa publication.
+     </p>
+
+   </div>
+ </section>`;
+}
+function previewPhoto(input){
+ const preview=$("photo-preview");
+ preview.innerHTML="";
+ const file=input.files[0];
+ if(file&&file.type.startsWith("image/")){
+   const img=document.createElement("img");
+   img.src=URL.createObjectURL(file);
+   img.style.width="100%";
+   img.style.maxHeight="250px";
+   img.style.objectFit="cover";
+   img.style.borderRadius="8px";
+   preview.appendChild(img);
+ }
+}
+async function addPlace(){
+ const t=$("f-t").value.trim();
+ const d=$("f-d").value.trim();
+ const region=$("f-r").value;
+ const cat=$("f-c").value;
+ const localisation=$("f-l").value.trim();
+ const acts=[...document.querySelectorAll(".acts input:checked")].map(x=>x.value);
+ const file=$("f-p").files[0];
+
+ if(!t||!d||!localisation||!acts.length){
+   $("f-err").textContent="Veuillez remplir les champs obligatoires et choisir au moins une activité.";
+   return;
+ }
+ if(file&&!file.type.startsWith("image/")){
+   $("f-err").textContent="Veuillez choisir une image valide.";
+   return;
+ }
+
+ let photo="";
+ if(file){
+   try{photo=await shrink(file)}
+   catch(e){$("f-err").textContent="Impossible de charger cette photo.";return}
+ }
+
+ mine.push({
+   id:Date.now(),
+   titre:t,
+   region:region,
+   cat:cat,
+   desc:d,
+   localisation:localisation,
+   acts:acts,
+   photo:photo,
+   auteur:user.n,
+   auteurEmail:user.e,
+   statut:"en attente"
+ });
+
+ ls.set("tns_mine",mine);
+ location.hash="#/profil";
+}
+function pgProfil(){
+ const my=mine.filter(p=>p.auteurEmail===user.e),fv=all().filter(p=>favs.includes(p.id));
+ return `<section><div class="row"><div><h2 style="margin:0">${esc(user.n)}</h2><div class="meta">${esc(user.e)}</div></div><button class="btn" onclick="logout()">Se déconnecter</button></div>
+ <h3 style="margin-top:28px">Mes favoris (${fv.length})</h3>${fv.length?`<div class="grid">${fv.map(card).join("")}</div>`:'<p class="meta">Aucun favori pour l\'instant.</p>'}
+ <h3 style="margin-top:28px">Mes propositions (${my.length})</h3>${my.length?`<div class="grid">${my.map(card).join("")}</div>`:'<p class="meta">Tu n\'as encore proposé aucun lieu.</p>'}
+ <p style="margin-top:20px"><a class="btn p" href="#/partager">＋ Partager un lieu</a></p></section>`;
+}
+
+/* ---------- routeur ---------- */
+function tog(id){
+ const add=!favs.includes(id);favs=add?[...favs,id]:favs.filter(x=>x!==id);ls.set("tns_favs",favs);route();
+ if(add)document.querySelectorAll(".fav").forEach(b=>{if((b.getAttribute("onclick")||"").includes("tog("+id+")"))b.classList.add("pop")});
+}
+function route(){
+ const [p,arg]=(location.hash.replace(/^#\/?/,"")||"").split("/");
+ const logged=user&&!user.visiteur;
+ let page=p||"",h;
+ if((page==="partager"||page==="profil")&&!logged){authMode="login";page="connexion"}
+ switch(page){
+  case "":h=pgAccueil();break;
+  case "apropos":h=pgApropos();break;
+  case "lieux":h=pgLieux();break;
+  case "lieu":h=pgDetail(Number(arg));break;
+  case "contact":h=pgContact();break;
+  case "connexion":h=logged?(location.hash="#/profil",""):pgConnexion();break;
+  case "partager":h=pgPartager();break;
+  case "profil":h=pgProfil();break;
+  default:h=pgAccueil();page="";
+ }
+ menu(page==="lieu"||page==="partager"?"lieux":page);
+ const m=$("page");m.style.animation="none";m.offsetHeight;m.style.animation="";m.innerHTML=h;
+}
+window.addEventListener("hashchange",()=>{window.scrollTo(0,0);route()});
+route();
+</script>
+</body>
+</html>
